@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quorum Lab</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="raft.js"></script>
+    <script defer src="ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="38" aria-hidden="true">
+          <path
+            d="M20 6 6 30h28Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <circle cx="20" cy="6" r="5" />
+          <circle cx="6" cy="30" r="5" />
+          <circle cx="34" cy="30" r="5" /></svg
+        >Quorum Lab
+      </div>
+      <span>Raft / 05 replicas</span>
+    </header>
+    <main>
+      <div class="eyebrow">Guided experiment</div>
+      <h1>Two leaders. One booking.</h1>
+      <div class="trail">
+        <button id="back">← Back</button
+        ><input
+          type="range"
+          min="0"
+          max="8"
+          value="6"
+          aria-label="Replay step"
+        /><span id="progress"></span><button id="next">Next step →</button>
+      </div>
+      <section class="panel">
+        <div class="bar">
+          <h2>Replication log</h2>
+          <div id="network"></div>
+        </div>
+        <div class="scroll"><div id="cluster"></div></div>
+        <div class="legend">
+          <span>✓ Committed</span><span>◷ Pending</span><span>T = term</span>
+        </div>
+      </section>
+      <article>
+        <b id="caption"></b>
+        <p id="why"></p>
+      </article>
+      <details>
+        <summary>Try your own sequence</summary>
+        <div class="actions">
+          <label
+            >Node
+            <select id="node">
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+              <option>D</option>
+              <option>E</option>
+            </select></label
+          >
+          <button id="elect">Run election</button
+          ><button id="sync">Heartbeat</button
+          ><input
+            id="value"
+            aria-label="Log value"
+            value="paid"
+            maxlength="12"
+          /><button id="write">Append</button> <button id="net"></button
+          ><button id="undo">Undo</button><button id="reset">Clear</button>
+        </div>
+        <div id="feedback" role="status"></div>
+        <ol id="history"></ol>
+      </details>
+    </main>
+  </body>
+</html>
